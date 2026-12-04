@@ -39,12 +39,12 @@ STORIES = [
      "China in Tianjin on Thursday after talks with Xi Jinping.",
      "AP · KCNA", "CONFIRMED", "kim", 117.2, 39.1),
     # ---- Grid cards ---------------------------------------------
-    (4, 2, "MID-EAST", "Energy", "IRAN · STRAIT OF HORMUZ",
+    (4, 2, "MID-EAST", "Energy", "IRAN · HORMUZ",
      "Iran Says Tanker Hit Sea Mine in Hormuz",
      "Tehran's IRGC said on Thursday a tanker exploded after "
      "striking a sea mine in the Strait of Hormuz. No independent "
      "confirmation was reported.",
-     "Reuters · IRGC", "CLAIM", "hormuz", 56.5, 26.5),
+     "Reuters · IRGC statement", "CLAIM", "hormuz", 56.5, 26.5),
     (5, 2, "MID-EAST", "War", "GAZA · STABILISATION FORCE",
      "Gaza Force: 500 Troops to Rafah in 60 Days",
      "The commander of the international stabilisation force "
@@ -56,9 +56,9 @@ STORIES = [
      "Kyiv said on Thursday its long-range drones hit the Taneco "
      "oil refinery in Tatarstan, deep inside Russia. Moscow did "
      "not confirm the claim.",
-     "Reuters · Ukraine", "CLAIM", "taneco", 51.9, 55.6),
+     "Reuters · Ukrainian officials", "CLAIM", "taneco", 51.9, 55.6),
     (7, 2, "W. EUROPE", "Defence", "DENMARK · FRANCE",
-     "Denmark, France Sign Nuclear Deal",
+     "Denmark, France Sign Nuclear Deterrence Deal",
      "Copenhagen and Paris signed a declaration on nuclear "
      "deterrence cooperation on Thursday, deepening European "
      "defence ties.",
@@ -69,7 +69,7 @@ STORIES = [
      "ransomware payments by public bodies, aiming to make the "
      "UK the hardest place to run such attacks.",
      "GOV.UK · Reuters", "OFFICIAL", "ransom", -1.5, 52.5),
-    (9, 2, "N. AMERICA", "Law", "USA · SUPREME COURT",
+    (9, 2, "N. AMERICA", "Law", "USA · COURT",
      "Supreme Court Hears Challenge to AR-15 Ban",
      "The US Supreme Court heard arguments on Thursday over a "
      "ban on AR-15-style rifles, testing how far states may go "
@@ -85,14 +85,14 @@ STORIES = [
      "Nepal on Thursday formally declared 3,915 people missing "
      "since August's floods dead, allowing families to claim "
      "certificates and support.",
-     "Nepal govt", "OFFICIAL", "nepal", 84.1, 28.2),
+     "Nepal government · reports", "OFFICIAL", "nepal", 84.1, 28.2),
     (12, 2, "SE ASIA", "Disaster", "INDONESIA · NAGEKEO",
-     "M5.5 Quake off Nagekeo, NTT",
+     "M5.5 Quake off Nagekeo, East Nusa Tenggara",
      "A magnitude 5.5 earthquake struck at 11:32 UTC on Thursday "
      "35 km northeast of Nagekeo at 10 km depth. BMKG said it "
      "carried no tsunami potential.",
      "BMKG", "OFFICIAL", "nagekeo", 121.4, -8.4),
-    (13, 2, "SPACE", "Science", "NASA · EUROPA CLIPPER",
+    (13, 2, "SPACE", "Science", "NASA · CLIPPER",
      "Europa Clipper Slingshots Past Earth",
      "The Jupiter-bound Europa Clipper flew by Earth on Thursday "
      "to gain speed, calibrating its instruments on the way to "
@@ -107,7 +107,7 @@ STORIES = [
      "", "Reports", "REPORTED", "riyadh", 46.7, 24.6),
     (16, 3, "E. EUROPE", "War", "BLACK SEA",
      "Russia claims hits on 2 Black Sea ships",
-     "", "Reuters", "CLAIM", "blacksea", 30.7, 46.4),
+     "", "Reuters · Russian claim", "CLAIM", "blacksea", 30.7, 46.4),
     (17, 3, "E. EUROPE", "War", "UKRAINE",
      "Kharkiv strike wounds nine",
      "", "Reports", "REPORTED", "kharkiv", 36.2, 50.0),
@@ -143,13 +143,13 @@ STORIES = [
      "", "Reports", "REPORTED", "stf", -47.9, -15.8),
     (28, 3, "E. ASIA", "Law", "S. KOREA",
      "Kim Keon Hee 5-year term upheld",
-     "", "Supreme Court", "OFFICIAL", "seoul", 127.0, 37.6),
+     "", "S. Korea Supreme Court", "OFFICIAL", "seoul", 127.0, 37.6),
     (29, 3, "SE ASIA", "Politics", "INDONESIA",
      "Prabowo in Bali for New Asia Forum",
      "", "Reports", "REPORTED", "bali", 115.2, -8.8),
     (30, 3, "OCEANIA", "Economy", "NEW ZEALAND",
      "Fonterra quarterly profit NZ$498m, up 86%",
-     "", "NZ Herald", "OFFICIAL", "fonterra", 174.8, -36.8),
+     "", "Fonterra · reports", "OFFICIAL", "fonterra", 174.8, -36.8),
     (31, 3, "OCEANIA", "Disaster", "AUSTRALIA",
      "M5.3 quake off Mackay coast",
      "", "ABC", "REPORTED", "mackay", 149.2, -21.1),

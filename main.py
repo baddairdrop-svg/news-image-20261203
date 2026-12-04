@@ -434,15 +434,15 @@ def draw_grid_card(cv, story, x, y, w, h):
     ty = y + 48
     draw_text(cv, x + 7, ty, kicker, "SANSB", 9.5,
               REGION_COLOR[region], tracking=0.5)
-    ty += 13
-    ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 13, IVORY,
-                      w - 14, 15.5, max_lines=3)
-    draw_source_block(cv, x + 7, y + h - 26, source, 8, 11, 10)
     sw = text_width(status, "SANSB", 8) + 8
-    cv.rect(D(x + w - sw - 6), D(y + h - 15), D(sw), D(11),
+    cv.rect(D(x + w - sw - 6), D(ty - 1), D(sw), D(11),
             STATUS_COLOR[status])
-    draw_text(cv, x + w - sw - 2, y + h - 13.5, status, "SANSB", 8,
+    draw_text(cv, x + w - sw - 2, ty + 0.5, status, "SANSB", 8,
               (10, 14, 24))
+    ty += 13
+    ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 12, IVORY,
+                      w - 14, 14.5, max_lines=3)
+    draw_source_block(cv, x + 7, y + h - 26, source, 8, 10.5, 10)
 
 
 def draw_also(cv, stories, x, y, w, h):
@@ -466,20 +466,25 @@ def draw_also(cv, stories, x, y, w, h):
         draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1, 30, 22)
         draw_text(cv, cx + 34, cy, f"{n}.", "SANSB", 10, GOLD)
         tx = cx + 52
+        kw = text_width(kicker + " · " + region, "SANSB", 7.5)
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
-                  8.5, REGION_COLOR[region], tracking=0.4)
-        sw = text_width(status, "SANSB", 8.5) + 8
+                  7.5, REGION_COLOR[region])
+        sw = text_width(status, "SANSB", 7.5) + 8
         chip_x = cx + col_w - sw - 4
         cv.rect(D(chip_x), D(cy - 2), D(sw), D(11),
                 STATUS_COLOR[status])
-        draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 8.5,
+        draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 7.5,
                   (10, 14, 24))
-        src_w = (text_width("SOURCE", "SANSB", 8.5, tracking=0.6) + 4
-                 + text_width(source, "SANSB", 8.5))
+        ssize = 7.5
+        src_w = (text_width("SOURCE", "SANSB", ssize) + 4
+                 + text_width(source, "SANSB", ssize))
+        if chip_x - 6 - src_w < tx + kw + 4:
+            ssize = 7
+            src_w = (text_width("SOURCE", "SANSB", ssize) + 4
+                     + text_width(source, "SANSB", ssize))
         sx = chip_x - 6 - src_w
-        sx = draw_text(cv, sx, cy - 1, "SOURCE", "SANSB", 8.5, GOLD,
-                       tracking=0.6)
-        draw_text(cv, sx + 4, cy - 1, source, "SANSB", 8.5, IVORY)
+        sx = draw_text(cv, sx, cy - 1, "SOURCE", "SANSB", ssize, GOLD)
+        draw_text(cv, sx + 4, cy - 1, source, "SANSB", ssize, IVORY)
         draw_text(cv, tx, cy + 10, headline, "SANSB", 10.5, IVORY)
 
 
