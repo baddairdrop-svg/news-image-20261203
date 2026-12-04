@@ -142,7 +142,7 @@ def seismograph(cv, x, y, w, h, rgb, spike=0.85):
 # ---- 13 large scenes ---------------------------------------------
 
 def scene_kyiv(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (38, 52, 84), (16, 24, 44))
+    sky(cv, x, y, w, h, (66, 88, 128), (28, 40, 68))
     cv.circle(D(x + w * 0.85), D(y + h * 0.18), D(6), (230, 235, 245))
     building(cv, x + w * 0.04, y + h * 0.3, w * 0.2, h * 0.62, (24, 32, 54))
     building(cv, x + w * 0.78, y + h * 0.24, w * 0.18, h * 0.68, (20, 28, 48))
@@ -171,7 +171,7 @@ def scene_kyiv(cv, x, y, w, h):
 
 
 def scene_india(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (64, 84, 130), (30, 44, 78))
+    sky(cv, x, y, w, h, (96, 126, 180), (44, 64, 104))
     glow(cv, x + w * 0.5, y + h * 0.3, h * 0.5, (255, 205, 110), steps=4)
     columns(cv, x + w * 0.22, y + h * 0.16, w * 0.56, h * 0.62,
             (238, 226, 198))
@@ -200,7 +200,7 @@ def scene_india(cv, x, y, w, h):
 
 
 def scene_kim(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (50, 70, 110), (22, 34, 60))
+    sky(cv, x, y, w, h, (78, 104, 152), (34, 50, 84))
     # Tianjin skyline + TV tower
     building(cv, x + w * 0.03, y + h * 0.34, w * 0.16, h * 0.5, (28, 40, 66))
     building(cv, x + w * 0.8, y + h * 0.3, w * 0.16, h * 0.54, (24, 34, 58))
@@ -281,7 +281,7 @@ def scene_gaza(cv, x, y, w, h):
 
 
 def scene_taneco(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (24, 34, 58), (12, 18, 34))
+    sky(cv, x, y, w, h, (40, 56, 88), (20, 30, 52))
     for i in range(14):
         cv.circle(D(x + (i * 37) % int(w)), D(y + (i * 13) % int(h * 0.4)),
                   D(0.9), (220, 228, 245), alpha=180)
@@ -311,7 +311,7 @@ def scene_taneco(cv, x, y, w, h):
 
 
 def scene_nuclear(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (44, 66, 108), (20, 32, 58))
+    sky(cv, x, y, w, h, (66, 94, 144), (32, 48, 80))
     # Europe shield
     sx, sy = x + w * 0.5, y + h * 0.46
     cv.poly([(D(sx - w * 0.2), D(sy - h * 0.3)), (D(sx + w * 0.2), D(sy - h * 0.3)),
@@ -344,7 +344,7 @@ def scene_nuclear(cv, x, y, w, h):
 
 
 def scene_ransom(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (30, 46, 78), (14, 24, 46))
+    sky(cv, x, y, w, h, (48, 70, 108), (24, 38, 64))
     # buildings: hospital, school, council
     building(cv, x + w * 0.06, y + h * 0.34, w * 0.24, h * 0.52, (36, 50, 80))
     cv.rect(D(x + w * 0.16), D(y + h * 0.4), D(w * 0.04), D(h * 0.12),
@@ -371,7 +371,7 @@ def scene_ransom(cv, x, y, w, h):
 
 
 def scene_scotus(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (90, 120, 170), (50, 74, 118))
+    sky(cv, x, y, w, h, (116, 150, 204), (66, 96, 144))
     columns(cv, x + w * 0.2, y + h * 0.14, w * 0.6, h * 0.66,
             (242, 238, 228))
     cv.rect(D(x + w * 0.28), D(y + h * 0.44), D(w * 0.44), D(h * 0.3),
@@ -398,7 +398,7 @@ def scene_scotus(cv, x, y, w, h):
 
 
 def scene_airline(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (70, 130, 200), (40, 90, 150))
+    sky(cv, x, y, w, h, (96, 156, 222), (56, 112, 176))
     glow(cv, x + w * 0.82, y + h * 0.2, h * 0.24, (255, 240, 180), steps=3)
     plane(cv, x + w * 0.44, y + h * 0.34, w * 0.34, (245, 246, 248))
     cv.line(D(x + w * 0.1), D(y + h * 0.42), D(x + w * 0.3), D(y + h * 0.36),
@@ -424,7 +424,7 @@ def scene_airline(cv, x, y, w, h):
 
 
 def scene_nepal(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (110, 150, 190), (70, 110, 150))
+    sky(cv, x, y, w, h, (132, 172, 212), (86, 132, 174))
     # Himalaya backdrop
     for i, (px, ph) in enumerate(((0.02, 0.4), (0.3, 0.55), (0.58, 0.44),
                                   (0.8, 0.34))):
@@ -452,7 +452,7 @@ def scene_nepal(cv, x, y, w, h):
 
 
 def scene_nagekeo(cv, x, y, w, h):
-    sky(cv, x, y, w, h, (40, 90, 130), (20, 54, 88))
+    sky(cv, x, y, w, h, (58, 112, 158), (30, 72, 110))
     # Flores island shape
     cv.poly([(D(x + w * 0.08), D(y + h * 0.52)), (D(x + w * 0.3), D(y + h * 0.42)),
              (D(x + w * 0.55), D(y + h * 0.46)), (D(x + w * 0.8), D(y + h * 0.4)),
