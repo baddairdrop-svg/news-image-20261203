@@ -398,6 +398,13 @@ def draw_scene_clipped(cv, fn, x, y, w, h):
     cv.clip = None
 
 
+def draw_source_block(cv, x, y, source, label_size, name_size, gap):
+    """Two-line source treatment: gold SOURCE label, ivory names."""
+    draw_text(cv, x, y, "SOURCE", "SANSB", label_size, GOLD,
+              tracking=1.2)
+    draw_text(cv, x, y + gap, source, "SANSB", name_size, IVORY)
+
+
 def draw_hero(cv, story, x, y, w, h):
     n, tier, region, field, kicker, headline, summary, source, \
         status, scene, lon, lat = story
@@ -415,7 +422,7 @@ def draw_hero(cv, story, x, y, w, h):
     ty += 3
     ty = draw_wrapped(cv, x + 9, ty, summary, "SANS", 11, SILVER,
                       w - 18, 14, max_lines=3)
-    draw_text(cv, x + 9, y + h - 16, source, "SANS", 9.5, MUTED)
+    draw_source_block(cv, x + 9, y + h - 31, source, 9.5, 13, 12)
 
 
 def draw_grid_card(cv, story, x, y, w, h):
@@ -430,7 +437,7 @@ def draw_grid_card(cv, story, x, y, w, h):
     ty += 13
     ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 13, IVORY,
                       w - 14, 15.5, max_lines=3)
-    draw_text(cv, x + 7, y + h - 14, source, "SANS", 8.5, MUTED)
+    draw_source_block(cv, x + 7, y + h - 26, source, 8, 11, 10)
     sw = text_width(status, "SANSB", 8) + 8
     cv.rect(D(x + w - sw - 6), D(y + h - 15), D(sw), D(11),
             STATUS_COLOR[status])
@@ -462,15 +469,18 @@ def draw_also(cv, stories, x, y, w, h):
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
                   8.5, REGION_COLOR[region], tracking=0.4)
         sw = text_width(status, "SANSB", 8.5) + 8
-        cv.rect(D(cx + col_w - sw - 4), D(cy - 2), D(sw), D(11),
+        chip_x = cx + col_w - sw - 4
+        cv.rect(D(chip_x), D(cy - 2), D(sw), D(11),
                 STATUS_COLOR[status])
-        draw_text(cv, cx + col_w - sw - 0.5, cy - 0.5, status,
-                  "SANSB", 8.5, (10, 14, 24))
+        draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 8.5,
+                  (10, 14, 24))
+        src_w = (text_width("SOURCE", "SANSB", 8.5, tracking=0.6) + 4
+                 + text_width(source, "SANSB", 8.5))
+        sx = chip_x - 6 - src_w
+        sx = draw_text(cv, sx, cy - 1, "SOURCE", "SANSB", 8.5, GOLD,
+                       tracking=0.6)
+        draw_text(cv, sx + 4, cy - 1, source, "SANSB", 8.5, IVORY)
         draw_text(cv, tx, cy + 10, headline, "SANSB", 10.5, IVORY)
-        last_w = text_width(headline, "SANSB", 10.5)
-        src = " — " + source
-        if last_w + text_width(src, "SANS", 8) <= col_w - 56:
-            draw_text(cv, tx + last_w, cy + 11, src, "SANS", 8, MUTED)
 
 
 def draw_map_panel(cv, stories, x, y, w, h):
