@@ -10,7 +10,10 @@ across runs (deterministic, no randomness, no network).
 import base64
 import os
 import struct
+import sys
 import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import glyphs
 from scenes import SCENES, PICTOS, draw_world_map
